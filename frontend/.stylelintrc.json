@@ -1,0 +1,61 @@
+{
+  "extends": [
+    "stylelint-config-standard",
+    "stylelint-config-tailwindcss"
+  ],
+  "plugins": [
+    "stylelint-order",
+    "stylelint-config-rational-order"
+  ],
+  "rules": {
+    "at-rule-no-unknown": [
+      true,
+      {
+        "ignoreAtRules": [
+          "tailwind",
+          "apply",
+          "variants",
+          "responsive",
+          "screen",
+          "layer",
+          "media",
+          "mixin",
+          "include",
+          "function",
+          "if",
+          "each",
+          "for",
+          "else"
+        ]
+      }
+    ],
+    "declaration-block-trailing-semicolon": null,
+    "no-descending-specificity": null,
+    "selector-class-pattern": null,
+    "value-keyword-case": null,
+    "function-no-unknown": [
+      true,
+      {
+        "ignoreFunctions": [
+          "theme",
+          "screen"
+        ]
+      }
+    ],
+    "property-no-vendor-prefix": null,
+    "font-family-name-quotes": null,
+    "color-function-notation": null,
+    "color-function-alias-notation": null,
+    "alpha-value-notation": null,
+    "declaration-empty-line-before": null,
+    "rule-empty-line-before": null,
+    "property-no-deprecated": null,
+    "order/properties-order": null
+  },
+  "ignoreFiles": [
+    "dist/**/*",
+    "build/**/*",
+    "node_modules/**/*",
+    "coverage/**/*"
+  ]
+}

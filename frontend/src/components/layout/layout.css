@@ -1,0 +1,29 @@
+/*
+ * 레이아웃 고정 및 패딩 처리용 CSS (ITJEE 가이드)
+ */
+
+.main-header-fixed {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 64px; /* Header 높이 */
+  z-index: 50;
+}
+
+.main-footer-fixed {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 48px; /* Footer 높이 */
+  z-index: 40;
+}
+
+.main-content-area {
+  min-height: 100vh;
+  padding-top: 64px;   /* Header 높이 */
+  padding-bottom: 48px;/* Footer 높이 */
+  overflow: auto;
+  position: relative;
+}

@@ -1,0 +1,87 @@
+# Flake8 설정 파일
+# Python 코드 스타일 및 품질 검사 도구 설정
+
+[flake8]
+# 최대 줄 길이 (Black과 호환)
+max-line-length = 88
+
+# 무시할 에러 코드들
+extend-ignore = 
+    # E203: whitespace before ':' (Black과 충돌)
+    E203,
+    # W503: line break before binary operator (PEP 8 업데이트로 선호되는 스타일)
+    W503,
+    # E501: line too long (Black이 처리)
+    E501,
+    # F401: imported but unused (일부 __init__.py에서 의도적)
+    # E722: do not use bare except (때로는 필요)
+
+# 파일별 무시 규칙
+per-file-ignores = 
+    # __init__.py 파일에서는 unused import 허용
+    __init__.py:F401,
+    # 설정 파일에서는 import order 무시
+    */settings.py:E402,
+    # 마이그레이션 파일 무시
+    */alembic/versions/*:E501,F401,E402
+    # 테스트 파일에서 일부 규칙 완화
+    */tests/*:F401,F811,S101
+
+# 제외할 디렉토리 및 파일
+exclude = 
+    .git,
+    __pycache__,
+    .venv,
+    .eggs,
+    *.egg,
+    dist,
+    build,
+    docs,
+    .tox,
+    .mypy_cache,
+    .pytest_cache,
+    alembic/versions,
+    scripts/
+
+# 최대 복잡도 (McCabe complexity)
+max-complexity = 10
+
+# docstring 스타일 설정
+docstring-convention = google
+
+# import 순서 검사
+import-order-style = google
+application-import-names = app
+
+# 허용되는 함수명 패턴
+function-name-style = snake_case
+
+# 허용되는 변수명 패턴  
+variable-name-style = snake_case
+
+# 허용되는 상수명 패턴
+constant-name-style = UPPER_CASE
+
+# 최대 인수 개수
+max-args = 8
+
+# 최대 지역 변수 개수
+max-locals = 15
+
+# 최대 반환값 개수
+max-returns = 6
+
+# 최대 분기 개수
+max-branches = 12
+
+# 최대 명령문 개수
+max-statements = 50
+
+# 선호하는 인용부호
+inline-quotes = double
+
+# 여러 줄 인용부호
+multiline-quotes = double
+
+# docstring 인용부호  
+docstring-quotes = double

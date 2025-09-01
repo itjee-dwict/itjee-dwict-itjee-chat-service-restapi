@@ -1,0 +1,138 @@
+# Pre-commit 설정 파일
+# 코드 커밋 전 자동으로 린팅 및 포매팅을 수행합니다.
+# 설치: pre-commit install
+# 실행: pre-commit run --all-files
+
+repos:
+  # 기본 코드 품질 체크
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v4.5.0
+    hooks:
+      - id: trailing-whitespace
+        name: "공백 문자 제거"
+        description: "줄 끝의 불필요한 공백 문자를 제거합니다"
+      - id: end-of-file-fixer
+        name: "파일 끝 개행 문자 추가"
+        description: "파일 끝에 개행 문자가 있는지 확인합니다"
+      - id: check-yaml
+        name: "YAML 파일 구문 검사"
+        description: "YAML 파일의 구문이 올바른지 검사합니다"
+      - id: check-toml
+        name: "TOML 파일 구문 검사"
+        description: "TOML 파일의 구문이 올바른지 검사합니다"
+      - id: check-json
+        name: "JSON 파일 구문 검사"
+        description: "JSON 파일의 구문이 올바른지 검사합니다"
+      - id: check-added-large-files
+        name: "대용량 파일 체크"
+        description: "대용량 파일(기본 500kb)이 추가되지 않았는지 검사합니다"
+        args: ['--maxkb=1000']
+      - id: check-merge-conflict
+        name: "머지 충돌 마커 검사"
+        description: "머지 충돌 마커가 남아있지 않은지 검사합니다"
+      - id: debug-statements
+        name: "디버그 구문 검사"
+        description: "Python 디버그 구문(pdb, ipdb 등)이 남아있지 않은지 검사합니다"
+
+  # Python 코드 포매팅 - Black
+  - repo: https://github.com/psf/black
+    rev: 23.9.1
+    hooks:
+      - id: black
+        name: "Black 코드 포매팅"
+        description: "Python 코드를 Black 스타일로 포매팅합니다"
+        language_version: python3.11
+        args: [--line-length=88]
+
+  # Import 정렬 - isort
+  - repo: https://github.com/pycqa/isort
+    rev: 5.12.0
+    hooks:
+      - id: isort
+        name: "Import 구문 정렬"
+        description: "Python import 구문을 정렬합니다"
+        args: [--profile=black, --line-length=88]
+
+  # 코드 린팅 - Flake8
+  - repo: https://github.com/pycqa/flake8
+    rev: 6.1.0
+    hooks:
+      - id: flake8
+        name: "Flake8 린팅"
+        description: "Python 코드의 스타일과 오류를 검사합니다"
+        args: [
+          --max-line-length=88,
+          --extend-ignore=E203,W503,E501,
+          --exclude=alembic/versions/*,
+          --per-file-ignores=__init__.py:F401
+        ]
+        additional_dependencies: [
+          flake8-docstrings,
+          flake8-bugbear,
+          flake8-comprehensions,
+          flake8-simplify,
+        ]
+
+  # 타입 체킹 - MyPy
+  - repo: https://github.com/pre-commit/mirrors-mypy
+    rev: v1.6.1
+    hooks:
+      - id: mypy
+        name: "MyPy 타입 체킹"
+        description: "Python 코드의 타입을 검사합니다"
+        additional_dependencies: [
+          types-redis,
+          types-requests,
+          pydantic,
+          sqlalchemy,
+          fastapi,
+        ]
+        args: [--ignore-missing-imports]
+
+  # 보안 검사 - Bandit
+  - repo: https://github.com/pycqa/bandit
+    rev: 1.7.5
+    hooks:
+      - id: bandit
+        name: "Bandit 보안 검사"
+        description: "Python 코드의 보안 취약점을 검사합니다"
+        args: [-c, pyproject.toml]
+        additional_dependencies: ["bandit[toml]"]
+
+  # 의존성 보안 검사
+  - repo: local
+    hooks:
+      - id: safety
+        name: "Safety 의존성 보안 검사"
+        description: "Python 패키지의 알려진 보안 취약점을 검사합니다"
+        entry: safety
+        language: system
+        args: [check, --json]
+        files: requirements.*\.txt$
+        pass_filenames: false
+
+# 전역 제외 패턴
+exclude: |
+  (?x)^(
+      \.venv/.*|
+      \.git/.*|
+      \.mypy_cache/.*|
+      __pycache__/.*|
+      \.pytest_cache/.*|
+      alembic/versions/.*|
+      \.coverage.*|
+      htmlcov/.*
+  )$
+
+# CI에서 더 빠른 실행을 위한 설정
+ci:
+  autofix_commit_msg: |
+    [pre-commit.ci] auto fixes from pre-commit.com hooks
+
+    for more information, see https://pre-commit.ci
+  autofix_prs: true
+  autoupdate_branch: ''
+  autoupdate_commit_msg: '[pre-commit.ci] pre-commit autoupdate'
+  autoupdate_schedule: weekly
+  skip: [safety]  # CI에서는 safety 체크 스킵 (로컬에서만 실행)
+  submodules: false

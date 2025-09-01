@@ -1,0 +1,6 @@
+[lint]
+ignore = ["E722", "BLE001"]
+
+# E722: do not use bare except
+# BLE001: do not catch Exception (Catching too general exception Exception)
+# 프로젝트 정책상 Exception을 허용함 (애플리케이션 전체 장애 방지 목적)
